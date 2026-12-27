@@ -1,61 +1,51 @@
-# Smart Pricing & Retention: My Airbnb and Telecom Solutions
+# Pricing & Churn Prediction (Airbnb + Telecom)
 
-## What This Project Is About
+**Two supervised ML case studies:**
 
-In this project, I tackled two real-world business problems using data and machine learning:
+1. **Part A — Airbnb price prediction:** regression on `log_price`
+2. **Part B — Telecom customer churn:** classification of customers likely to leave
 
-1.  **Airbnb Smart Pricing:** I built a model to predict how much Airbnb listings should cost.
-2.  **Telecom Customer Retention (Churn Prediction):** I developed a model to figure out which telecom customers were likely to leave, so companies can try to keep them.
+## Repository Contents
 
-## Why I Built This (Problem Solved)
+- `Machine_Learning_projec_Part_A.ipynb` — Airbnb pricing notebook
+- `Machine_Learning _Part_B.ipynb` — telecom churn notebook
 
-* **For Airbnb:** Property owners often struggle with setting the right price. My goal was to give them a data-driven tool to estimate optimal listing prices, helping them earn more and attract more renters.
-* **For Telecom:** Losing customers (churn) is a big issue for telecom companies. I aimed to create a system that predicts which customers are at risk, allowing the company to proactively offer incentives or support to retain them.
+> Datasets are not included. Place `Airbnb_data.xlsx` and `Customer_data.xlsx` beside the notebooks (exact filenames expected by the code).
 
-## What I Did (Key Features)
+## Part A — Airbnb Pricing
 
-* **Data Prep:** For both datasets, I handled cleaning, transforming, and preparing the data so it was ready for my models.
-* **Feature Engineering:** I created new features from the raw data to give my models more insights (e.g., how long an Airbnb listing has been active, customer call history for telecom).
-* **Airbnb Pricing Model:** I used regression techniques to build a model that predicts listing prices based on various factors like location, amenities, and number of bedrooms.
-* **Telecom Churn Model:** I applied classification algorithms to identify patterns in customer behavior that lead to churn, allowing me to predict who might leave.
-* **Model Evaluation:** For both models, I rigorously tested their performance. For pricing, I looked at how close my predictions were to actual prices. For churn, I evaluated how well I could identify at-risk customers using metrics like accuracy, precision, and recall.
+- **Features:** property/room type, accommodates, bathrooms, bedrooms, location, reviews, host attributes, amenities, city
+- **Pipeline:** cleaning/imputation, `ColumnTransformer` with scaling + one-hot encoding, regression models
+- **Result (test set):**
 
-## Tools I Used
+| Model | RMSE | MAE | R² |
+|---|---:|---:|---:|
+| **XGBoost Regressor** | **0.3889** | **0.2826** | **0.7056** |
+| Random Forest Regressor | 0.3929 | 0.2828 | 0.6996 |
+| Linear Regression | 0.4626 | 0.3485 | 0.5835 |
 
-* **Python** (My main programming language)
-* **Core Libraries:** `pandas`, `numpy`, `scikit-learn` (for machine learning models like Logistic Regression, Decision Trees, etc.), `matplotlib`, `seaborn` (for visualizations)
-* **Jupyter Notebooks** (Where I did all my analysis and model building)
+Most influential feature: room type (`Entire home/apt`), followed by bathrooms and city.
 
-## How You Can Run This
+## Part B — Telecom Churn
 
-If you want to check out my work on your own machine, here's how:
+- **Pipeline:** cleaning/type conversion, feature engineering, scaling + one-hot encoding, classification models
+- **Result (test set):**
 
-1.  **Get the code:**
-    ```bash
-    git clone [https://github.com/nayan9572/data-driven-pricing-churn.git](https://github.com/nayan9572/data-driven-pricing-churn.git)
-    cd data-driven-pricing-churn
-    ```
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| **Logistic Regression** | **0.8027** | **0.6509** | **0.5535** | **0.5983** | **0.8429** |
+| XGBoost Classifier | 0.7913 | 0.6316 | 0.5134 | 0.5664 | 0.8337 |
+| Random Forest Classifier | 0.7857 | 0.6224 | 0.4893 | 0.5479 | 0.8222 |
 
-2.  **Install the necessary stuff:**
-    ```bash
-    pip install pandas numpy scikit-learn matplotlib seaborn jupyter
-    ```
+Top churn signals include total charges, tenure, monthly charges, and month-to-month contracts.
 
-3.  **Open the notebooks:**
-    * You'll likely find two separate Jupyter Notebook files for each problem (e.g., `Airbnb_Pricing_Analysis.ipynb`, `Telecom_Churn_Prediction.ipynb`). Open them with:
-        ```bash
-        jupyter notebook "Your_Airbnb_Notebook_Name.ipynb"
-        jupyter notebook "Your_Telecom_Notebook_Name.ipynb"
-        ```
-    * Then, just run through the cells to see the process!
+## How to Run
 
-## My Results and What I Learned
+```bash
+git clone https://github.com/nayan9572/data-driven-pricing-churn.git
+cd data-driven-pricing-churn
+pip install pandas numpy scikit-learn matplotlib seaborn xgboost openpyxl jupyter
+jupyter notebook
+```
 
-* **For Airbnb Pricing:** My model provided strong estimates for pricing, which could directly help property owners maximize their income.
-* **For Telecom Churn:** I successfully built a churn prediction model that could identify at-risk customers with good accuracy, giving companies a chance to intervene.
-* Overall, this project taught me a lot about applying different machine learning techniques (regression vs. classification) to diverse business problems and how to get actionable insights from complex data.
-
-## Get in Touch
-
-Feel free to connect or ask questions!
-Nayan Kumar - nayanchaudhary979@gmail.com
+Open each notebook and run all cells after adding the two dataset files.
