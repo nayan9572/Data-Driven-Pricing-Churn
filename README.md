@@ -42,8 +42,8 @@ Top churn signals include total charges, tenure, monthly charges, and month-to-m
 ## How to Run
 
 ```bash
-git clone https://github.com/nayan9572/data-driven-pricing-churn.git
-cd data-driven-pricing-churn
+git clone https://github.com/nayan9572/Data-Driven-Pricing-Churn.git
+cd Data-Driven-Pricing-Churn
 pip install pandas numpy scikit-learn matplotlib seaborn xgboost openpyxl jupyter
 jupyter notebook
 ```
